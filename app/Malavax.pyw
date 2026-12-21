@@ -1652,7 +1652,9 @@ def block_program_internet(exe):
 # ---------------------------------------------------------------- mots de passe (Have I Been Pwned)
 def pwned_count(password):
     """Méthode k-anonymat : seuls les 5 premiers caractères de l'empreinte SHA-1 sont envoyés."""
-    h = hashlib.sha1(password.encode("utf-8")).hexdigest().upper()
+    # SHA-1 est imposé par l'API Pwned Passwords (k-anonymat) : le mot de passe n'est ni stocké
+    # ni protégé par cette empreinte, seuls ses 5 premiers caractères partent sur Internet.
+    h = hashlib.sha1(password.encode("utf-8"), usedforsecurity=False).hexdigest().upper()  # lgtm[py/weak-sensitive-data-hashing]
     data = http_get(f"https://api.pwnedpasswords.com/range/{h[:5]}", timeout=20,
                     headers={"Add-Padding": "true"}).decode()
     for line in data.splitlines():
