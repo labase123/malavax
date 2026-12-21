@@ -3468,6 +3468,27 @@ class MalavaxApp(tk.Tk):
         self._refresh_quarantine()
 
 
+def migrate_from_miniav():
+    """Ancien nom (MiniAV) : met à jour le lancement au démarrage et le menu clic droit."""
+    if not IS_WIN:
+        return
+    import winreg
+    try:
+        with winreg.OpenKey(winreg.HKEY_CURRENT_USER, r"Software\Microsoft\Windows\CurrentVersion\Run") as k:
+            winreg.QueryValueEx(k, "Mini" + "AV")
+        set_autostart(True)
+        st = load_settings()
+        st["autostart"] = True
+        save_settings(st)
+    except OSError:
+        pass
+    try:
+        if load_settings().get("context_menu"):
+            set_context_menu(True)
+    except OSError:
+        pass
+
+
 def _listen(sock, app):
     while True:
         try:
@@ -3486,6 +3507,7 @@ if __name__ == "__main__":
     lock = single_instance()
     if lock is None:
         sys.exit(0)          # Malavax tourne déjà : on a simplement réaffiché sa fenêtre
+    migrate_from_miniav()
     app = MalavaxApp()
     threading.Thread(target=_listen, args=(lock, app), daemon=True).start()
     if "--minimized" in sys.argv:
