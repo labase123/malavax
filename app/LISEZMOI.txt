@@ -1,0 +1,13 @@
+Malavax 2.1 - antivirus, blindage reseau et outils de securite pour Windows
+==========================================================================
+
+LANCER : double-cliquez sur "Lancer Malavax.bat".
+(Python et le moteur YARA s'installent automatiquement la premiere fois.)
+Ne lancez jamais Malavax depuis l'interieur du fichier zip : extrayez-le d'abord.
+
+Les dossiers "regles" et "assets" doivent rester a cote de Malavax.pyw (ou de Malavax.exe).
+
+Malavax complete Windows Defender ou votre antivirus, il ne les remplace pas.
+
+Licence : GNU GPL-3.0 (voir LICENSE). Credits : voir CREDITS.md.
+Site : https://labase123.github.io/malavax/

@@ -1,0 +1,16 @@
+# Python
+__pycache__/
+*.py[cod]
+# Construction de l'exe
+build/
+dist/
+*.spec
+app/Malavax.exe
+# Données locales (ne jamais publier)
+.malavax/
+.miniav/
+*.log
+# Systèmes
+Thumbs.db
+desktop.ini
+.DS_Store

@@ -1,0 +1,35 @@
+name: Publier une version
+
+# Se lance quand on pousse une étiquette de version, par exemple v2.1
+on:
+  push:
+    tags: ["v*"]
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Préparer Malavax.zip
+        run: |
+          mkdir -p build/Malavax
+          cp -r app/. build/Malavax/
+          cp LICENSE CREDITS.md build/Malavax/
+          cd build && zip -r -q ../Malavax.zip Malavax
+          cd .. && sha256sum Malavax.zip > Malavax.zip.sha256
+
+      - name: Créer la version sur GitHub
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          # La version a pu être créée depuis le site GitHub : on y ajoute alors les fichiers
+          if gh release view "$GITHUB_REF_NAME" >/dev/null 2>&1; then
+            gh release upload "$GITHUB_REF_NAME" Malavax.zip Malavax.zip.sha256 --clobber
+          else
+            gh release create "$GITHUB_REF_NAME" Malavax.zip Malavax.zip.sha256 \
+              --title "Malavax $GITHUB_REF_NAME" --generate-notes
+          fi

@@ -1,0 +1,26 @@
+name: Bug ou fausse alerte
+description: Signaler un problème ou un fichier signalé à tort
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: "Pour une faille de sécurité, n'ouvrez pas de ticket : suivez SECURITY.md. N'envoyez jamais de fichier malveillant."
+  - type: input
+    id: version
+    attributes:
+      label: Version de Malavax et de Windows
+      placeholder: "Malavax 2.1, Windows 11 23H2"
+    validations:
+      required: true
+  - type: textarea
+    id: probleme
+    attributes:
+      label: Que s'est-il passé ?
+      description: Ce que vous avez fait, ce que vous attendiez, ce qui s'est passé.
+    validations:
+      required: true
+  - type: textarea
+    id: alerte
+    attributes:
+      label: Fausse alerte (si c'en est une)
+      description: Le nom du fichier, la raison affichée par Malavax et son empreinte SHA-256.
