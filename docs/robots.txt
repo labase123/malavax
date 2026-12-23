@@ -1,2 +1,4 @@
 User-agent: *
 Allow: /
+
+Sitemap: https://labase123.github.io/malavax/sitemap.xml
