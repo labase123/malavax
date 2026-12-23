@@ -1,4 +1,4 @@
-Malavax 2.1 - antivirus, blindage reseau et outils de securite pour Windows
+Malavax 2.2 - antivirus, blindage reseau et outils de securite pour Windows
 ==========================================================================
 
 LANCER : double-cliquez sur "Lancer Malavax.bat".

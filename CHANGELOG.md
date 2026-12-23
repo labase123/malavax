@@ -1,5 +1,11 @@
 # Historique des versions
 
+## 2.2 — veille Malavax
+
+- Malavax télécharge chaque jour les règles de « veille Malavax » (dossier `veille/` du dépôt) en plus des règles signature-base et de MalwareBazaar.
+- Une règle de veille qui ne compile pas est ignorée : la version précédente est conservée.
+- Les alertes indiquent la source de la détection (signature-base ou veille Malavax).
+
 ## 2.1 — première version publique
 
 - Nouveau nom : MiniAV devient **Malavax**, avec son logo. Les réglages et la quarantaine de MiniAV sont repris automatiquement.

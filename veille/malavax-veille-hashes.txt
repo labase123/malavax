@@ -1,0 +1,3 @@
+# Veille Malavax — empreintes (MD5, SHA-1 ou SHA-256) de fichiers malveillants récents.
+# Format : empreinte;Nom de la menace
+# Téléchargé chaque jour par Malavax (à partir de la version 2.2).

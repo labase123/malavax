@@ -1,5 +1,5 @@
 # -*- coding: utf-8 -*-
-"""Malavax 2.1 - antivirus, blindage réseau et outils de sécurité pour Windows.
+"""Malavax 2.2 - antivirus, blindage réseau et outils de sécurité pour Windows.
 
 Copyright (C) 2026 Les contributeurs de Malavax
 
@@ -950,6 +950,9 @@ APP_DIR = Path(sys.executable).parent if getattr(sys, "frozen", False) else Path
 RULES_DIR = APP_DIR / "regles"                 # règles fournies avec Malavax (signature-base)
 UPD_DIR = BASE_DIR / "regles_maj"              # règles téléchargées par la mise à jour
 MB_FILE = BASE_DIR / "malwarebazaar.txt"
+VEILLE_DIR = BASE_DIR / "veille"               # règles de veille publiées par le projet Malavax
+VEILLE_YAR = VEILLE_DIR / "malavax-veille.yar"
+VEILLE_HASH = VEILLE_DIR / "malavax-veille-hashes.txt"
 YARA_EXT = {"filename": "", "filepath": "", "extension": "", "filetype": "", "owner": ""}
 MAX_YARA_SIZE = 50 * 1024 * 1024
 MAX_ZIP_SIZE = 100 * 1024 * 1024
@@ -979,6 +982,8 @@ def get_yara():
             return None
         src = _rules_root() / "yara"
         files = sorted(src.glob("*.yar")) + sorted(src.glob("*.yara")) if src.exists() else []
+        if files and VEILLE_YAR.exists():
+            files.append(VEILLE_YAR)
         if not files:
             _yara_rules = False
             YARA_STATE["text"] = "aucune règle trouvée (dossier « regles » manquant)"
@@ -1041,14 +1046,15 @@ def yara_check(rules, path=None, data=None, name=""):
         return None
     sc, x = best
     author = x.meta.get("author", "inconnu")
-    detail = f"Règle YARA {x.rule} (auteur : {author}, signature-base, score {sc})"
+    source = "veille Malavax" if x.namespace == VEILLE_YAR.name else "signature-base"
+    detail = f"Règle YARA {x.rule} (auteur : {author}, {source}, score {sc})"
     return ("MALWARE" if sc >= 80 else "SUSPECT", detail)
 
 
 # ---------------------------------------------------------------- signatures (MD5 / SHA-1 / SHA-256)
 def _sig_sources():
     root = _rules_root()
-    return [SIG_FILE, root / "iocs" / "hash-iocs.txt", MB_FILE]
+    return [SIG_FILE, root / "iocs" / "hash-iocs.txt", MB_FILE, VEILLE_HASH]
 
 
 def load_signatures() -> dict:
@@ -1058,7 +1064,8 @@ def load_signatures() -> dict:
         return _sig_cache["data"]
     sigs = {}
     for p in srcs:
-        default = {"hash-iocs.txt": "signature-base", "malwarebazaar.txt": "MalwareBazaar"}.get(
+        default = {"hash-iocs.txt": "signature-base", "malwarebazaar.txt": "MalwareBazaar",
+                   VEILLE_HASH.name: "Veille Malavax"}.get(
             p.name, "Malware.Connu")
         for line in p.read_text(encoding="utf-8", errors="ignore").splitlines():
             line = line.strip()
@@ -1299,10 +1306,11 @@ def scan_file(path: Path, sigs: dict):
 SB_ZIP_URL = "https://github.com/Neo23x0/signature-base/archive/refs/heads/master.zip"
 MB_URL = "https://bazaar.abuse.ch/export/txt/sha256/recent/"
 URLHAUS_HOSTS_URL = "https://urlhaus.abuse.ch/downloads/hostfile/"
+VEILLE_URL = "https://raw.githubusercontent.com/labase123/malavax/main/veille/"
 
 
 def http_get(url, timeout=60, headers=None):
-    req = urllib.request.Request(url, headers={"User-Agent": "Malavax/2.1", **(headers or {})})
+    req = urllib.request.Request(url, headers={"User-Agent": "Malavax/2.2", **(headers or {})})
     with urllib.request.urlopen(req, timeout=timeout) as r:
         return r.read()
 
@@ -1347,8 +1355,39 @@ def update_definitions():
         msgs.append(f"MalwareBazaar : {len(hs)} empreintes récentes")
     except Exception as e:
         msgs.append(f"MalwareBazaar : indisponible ({e})")
+    try:
+        msgs.append(update_veille())
+    except Exception as e:
+        msgs.append(f"Veille Malavax : indisponible ({e})")
+    reset_yara()
     get_yara()
     return msgs
+
+
+def update_veille():
+    """Télécharge les règles de veille du projet Malavax (YARA + empreintes).
+    Une règle qui ne compile pas est ignorée : on garde alors l'ancienne version."""
+    yar = http_get(VEILLE_URL + "malavax-veille.yar", timeout=60)
+    hashes = http_get(VEILLE_URL + "malavax-veille-hashes.txt", timeout=60).decode("utf-8", "ignore")
+    if len(yar) > 2_000_000 or len(hashes) > 5_000_000:
+        raise RuntimeError("fichier trop gros")
+    try:
+        import yara
+        yara.compile(source=yar.decode("utf-8"), externals=YARA_EXT)
+    except ImportError:
+        pass
+    except Exception as e:
+        raise RuntimeError(f"règles invalides, ancienne version conservée ({e})")
+    VEILLE_DIR.mkdir(parents=True, exist_ok=True)
+    tmp = VEILLE_DIR / "maj.tmp"
+    tmp.write_bytes(yar)
+    tmp.replace(VEILLE_YAR)
+    lines = [l for l in hashes.splitlines()
+             if l.startswith("#") or re.match(r"^[0-9a-fA-F]{32,64}\b", l.strip())]
+    VEILLE_HASH.write_text("\n".join(lines) + "\n", encoding="utf-8")
+    n_rules = len(re.findall(rb"^\s*(?:private\s+|global\s+)*rule\s+\w+", yar, re.M))
+    n_hash = sum(1 for l in lines if not l.startswith("#"))
+    return f"Veille Malavax : {n_rules} règle(s), {n_hash} empreinte(s)"
 
 # ================================================================ OUTILS (moteur)
 from concurrent.futures import ThreadPoolExecutor

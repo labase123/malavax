@@ -1,0 +1,24 @@
+name: Vérification des règles de veille
+
+on:
+  pull_request:
+    paths: ["veille/**"]
+  push:
+    branches: [main]
+    paths: ["veille/**"]
+
+permissions:
+  contents: read
+
+jobs:
+  verifier:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Installer yara-python
+        run: pip install yara-python
+      - name: Compiler et tester les règles
+        run: python veille/verifier.py
