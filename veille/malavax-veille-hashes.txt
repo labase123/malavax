@@ -1,3 +1,51 @@
 # Veille Malavax — empreintes (MD5, SHA-1 ou SHA-256) de fichiers malveillants récents.
 # Format : empreinte;Nom de la menace
 # Téléchargé chaque jour par Malavax (à partir de la version 2.2).
+
+# 2026-12-21 JFrog Security Research + SafeDep (LeaderboardCoup : faux « skills » d'agents IA sur skills.sh -> voleur Windows dxgibudget.exe), recoupé par Corgea https://corgea.com/research/leaderboardcoup-skills-sh-fake-agent-skills-windows-infostealer-december-2026/
+1b2351257054304eccabbd1c3cdfa013dc18139de7a800685d72adb76a400603;Stealer.LeaderboardCoup (matrix-cache.bin)
+ca8de5af4a61204c137406a6469f58f929d0c8efacb056fb8fafc7d6ba690d3e;Stealer.LeaderboardCoup (dxgibudget.exe)
+098bf6ec58a5e4fa908a0b3fc54cf445f39b1694dd0b86b966f2d4b388979195;Stealer.LeaderboardCoup (étape 2)
+c8174c730f1f11950ac3dff2b11285ea8c077a1c9530c12a407b109df5f68bf7;Stealer.LeaderboardCoup (index.js)
+9a62e8e4107f5edbabc8ebf847f5653f7ee4c650a685cbed66642a5393abbf14;Stealer.LeaderboardCoup (index.js)
+f2fd395df85669cf2cdd1490b8cc4812c443562254f47b7a2df047cc14ab1fec;Stealer.LeaderboardCoup (index.js)
+# 2026-12-21 Corgea (même campagne, archive de skill récupérée par Corgea)
+66a826460784c2deb099de90a21314f5400bb04db964f666072e9db8b3896ce5;Stealer.LeaderboardCoup (skill.zip)
+c39414f744a998238fdec5be4fbce05245298579eec350d7bea18b32ba5ac9b0;Stealer.LeaderboardCoup (index.js)
+d3ba61a3c589b7507b060145784aa26212ac7fd2de21ed125c749438115b3a33;Stealer.LeaderboardCoup (étape 1)
+
+# 2026-12-18 Elastic Security Labs (SUOMIRAT : porte dérobée Rust diffusée par faux CAPTCHA « ClickFix » / KongTuke) https://www.elastic.co/security-labs/threat-command/suomirat-rust-backdoor-clickfix-kongtuke
+2e6d1fbb7b63f4f284931d61a4fe8d7ca796812d14350289e5cab82e9862b48f;Backdoor.SuomiRAT (vclimg370.bpl)
+8232e7c54717dd64532a0942a2e16d59c9713ba73ad4028922b039527515d0b1;Backdoor.SuomiRAT (vclimg370.bpl)
+182464195b349309998c3eb07ae16e5fcaa12867f16089c6d946880c9a3ea87c;Backdoor.SuomiRAT (vclimg370.bpl)
+ed3c5de5a9a9a3082b3e66d3138e866d26435b3a9eb518ebc05d4242ea77cfa0;Backdoor.SuomiRAT (vclimg370.bpl)
+cc35a8c69dec2140c8df50c95ba3b0faa2b83e794846c067265f619966086372;Backdoor.SuomiRAT (script batch)
+84b732858159de26ba44b079870cdea0e90583c0165e85a840108ec8039ed775;Backdoor.SuomiRAT (script batch)
+101415ccdb892b1d2b567fc719afc063f7844ca517a919a2452989b74f138b1e;Backdoor.SuomiRAT (script batch)
+0a24f3799389010ffe3dccbca13fa9d4a91c429d1e7db5f25a9293263d546dc5;Backdoor.SuomiRAT (script batch)
+aa0507d4629f1d74a13bc9b78d486322b9ede87c48d925bff6c4044589e8d43a;Backdoor.SuomiRAT (script batch)
+0fa6f0913269fa1390ec1ee288d023b336c2d87ba0b1c06cc5806ae39931ed81;Backdoor.SuomiRAT (script batch)
+8b2658a47e119be434d91ef43784de82426265541f871adf2d28f03a1f3418ce;Loader.KongTuke (JavaScript)
+eaf2d843dc23f62130e16e24eeb9025b11bcacb951e8b06e69864aa316e6bd5a;Backdoor.NodeSnake
+705127c9730dcdebfa0f30103952107098d164d1941c400ea1f3ff454951c225;Backdoor.NodeSnake
+dea7885448e9a75ab45bd0b08a01f548c37e7d012cd519c4b8a85941d359e26b;Backdoor.InterlockRAT
+
+# 2026-12-21 Seqrite (rançongiciel Sorry via la faille NemesIIS sur serveurs Windows IIS), relayé par Cyber Security News https://cybersecuritynews.com/sorry-ransomware/
+33e2972836180534766168e6971e8ac2ec098b849bba6fa6de45499e6d86bad0;Ransom.Sorry (FileEncryptor20.dll)
+79b3b8b1760bb33a4040d6c4c7d23937492cc8805c0ed0d65bd0e942ebfe633d;Ransom.Sorry (FileEncryptor20.dll)
+9320afe66c18375ed34127874ab1ea7cbaf0e4cd845281da5cb40b515ff05533;Ransom.Sorry (payload.dat)
+651c19579d6448c72974c71e595fd5053e633a4fbd2cf03d8f6eb1814c51cc08;Ransom.Sorry (payload.dat)
+e4b7a0bdd7fd1892bc85e025b6dfd80fedeb8ac5ec080005cb02671db68c55d2;Ransom.Sorry (project.xml MSBuild)
+53f19a6e5bdcfb82065620a7456d0ee95f185e7a7db515e77fcef1614c36d4a3;Ransom.Sorry (task.xml)
+af80e8d26f1a6ef3d8662ca79e7db2d80232119ee2adf1752c97c6829f5b164e;Ransom.Sorry (project.xml MSBuild)
+ba1014dc121b23081a10fd94cdd97471f86c963d45a62d88faeefb0103db5a3e;Ransom.Sorry (task.xml)
+031d6ccb926926f5ad0cec35bb5ab61b480a21f1db3f1826cee1174266916ff1;Ransom.Sorry (project.xml MSBuild)
+2eca750ab108faf086d5e41909a8a50092280dec7bc648e4de6ceac161b88e99;Ransom.Sorry (task.xml)
+f9c9daa466d4e45414bb95130d0931ec80b2750c8093f19ab0e4988a71245a75;Ransom.Sorry (project.xml MSBuild)
+9fb5d2f7b0e6fa176cc34dee77706d51126128f9b03291baf31fd834a3b1d63c;Ransom.Sorry (task.xml)
+cc3eba161ec50fead5ed633a259ba5faba92df1bff3aae86d7474376374d315a;Ransom.Sorry (project.xml MSBuild)
+d23897cf40167c05f713689b408d0235e0623887a722aaed54cb66a8d85049c5;Ransom.Sorry (task.xml)
+8ddf797dfa004354e920a7576c8dd04a032519036a9065c4c6fde12f0163ea72;Ransom.Sorry (project.xml MSBuild)
+f6c6e0973ac0fa1ba93c7976b85ef52a8a4bfbf11d17954b34bf5dc73cd0be46;Ransom.Sorry (task.xml)
+5e208e10ca595eae76df08d45304846d6c50342dd8ef435bde034028cb3b9a34;Ransom.Sorry (project.xml MSBuild)
+feda5a2697206747694c47dfafc47187460d53122b6918e4d047670a6e6fc185;Ransom.Sorry (task.xml)
