@@ -50,23 +50,25 @@
     return ok ? Promise.resolve() : Promise.reject(new Error("copie impossible"));
   }
   document.querySelectorAll("[data-copy]").forEach(function (btn) {
+    var label = btn.textContent;
     btn.addEventListener("click", function () {
       var target = document.getElementById(btn.getAttribute("data-copy"));
       if (!target) return;
       var text = target.textContent;
+      if (btn.hasAttribute("data-copy-compact")) text = text.replace(/\s+/g, "");
       var copy = navigator.clipboard && window.isSecureContext
         ? navigator.clipboard.writeText(text).catch(function () { return fallbackCopy(text); })
         : fallbackCopy(text);
       copy.then(function () {
         btn.textContent = "Copié ✓";
         btn.classList.add("is-copied");
-        if (status) status.textContent = "Commande copiée dans le presse-papiers.";
+        if (status) status.textContent = btn.getAttribute("data-copy-msg") || "Commande copiée dans le presse-papiers.";
       }, function () {
         btn.textContent = "Échec";
         if (status) status.textContent = "La copie a échoué : sélectionnez le texte à la main.";
       }).then(function () {
         setTimeout(function () {
-          btn.textContent = "Copier";
+          btn.textContent = label;
           btn.classList.remove("is-copied");
         }, 2000);
       });
