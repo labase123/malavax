@@ -69,6 +69,16 @@ Pour une faille de sécurité, n'ouvrez pas de ticket public : suivez [SECURITY.
 
 Le code de Malavax a été écrit avec l'aide d'une intelligence artificielle (Claude, d'Anthropic), puis testé et relu.
 
+## Soutenir Malavax
+
+Malavax est gratuit et le restera. Si vous voulez soutenir son développement, un don par virement est le bienvenu :
+
+- **IBAN** : BE45 6513 3713 1889
+- **BIC** : KEYTBEBB (Keytrade Bank)
+- **Communication** : Don Malavax
+
+Malavax ne vous demandera jamais vos codes bancaires.
+
 ## Licence
 
 Malavax est distribué sous **GNU GPL-3.0** ([LICENSE](LICENSE)), sans aucune garantie.
