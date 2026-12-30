@@ -74,9 +74,11 @@ Le code de Malavax a été écrit avec l'aide d'une intelligence artificielle (C
 Malavax est gratuit et le restera. Si vous voulez soutenir son développement, un don par virement est le bienvenu :
 
 - **IBAN** : BE45 6513 3713 1889
+- **Bénéficiaire** : Malavax
 - **BIC** : KEYTBEBB (Keytrade Bank)
 - **Communication** : Don Malavax
 
+Votre banque peut signaler que le nom ne correspond pas exactement : c'est normal, le compte est celui du développeur de Malavax.
 Malavax ne vous demandera jamais vos codes bancaires.
 
 ## Licence
