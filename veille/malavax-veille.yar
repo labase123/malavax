@@ -82,3 +82,80 @@ rule Malavax_Veille_SuomiRAT
         uint16(0) == 0x5A4D and filesize < 30MB and
         3 of ($s*) and 1 of ($e*)
 }
+
+rule Malavax_Veille_AmcaStealer_ABE_Hook
+{
+    meta:
+        author = "Malavax"
+        description = "Voleur AmcaStealer : module abe_hook (contournement du chiffrement de Chrome), journaux en turc et chemin du développeur propres au malware"
+        date = "2026-12-31"
+        reference = "https://threatmon.io/amcastealer-chrome-app-bound-encryption-bypass/"
+        score = 80
+    strings:
+        $h1 = "abe_hook_%lu.log" ascii wide
+        $h2 = "abe_worker_" ascii wide
+        $h3 = "_abecmd_" ascii wide
+        $t1 = "clsid %d deneniyor" ascii wide
+        $t2 = "QI tutmadi" ascii wide
+        $t3 = "baslik gecersiz" ascii wide
+        $dev = "\\Desktop\\stealerpro\\" ascii wide nocase
+    condition:
+        uint16(0) == 0x5A4D and filesize < 10MB and
+        ( (1 of ($h*) and 2 of ($t*)) or ($dev and (1 of ($h*) or 1 of ($t*))) )
+}
+
+rule Malavax_Veille_AmcaStealer_Charge
+{
+    meta:
+        author = "Malavax"
+        description = "Voleur AmcaStealer : signature de l'auteur et noms de fichiers internes (charge Python / Electron)"
+        date = "2026-12-31"
+        reference = "https://threatmon.io/amcastealer-chrome-app-bound-encryption-bypass/"
+        score = 75
+    strings:
+        $sig = "t.me/amcastealer" ascii wide nocase
+        $aut = "Jayoraxed" ascii wide
+        $f1 = "abe_worker_" ascii wide
+        $f2 = "wss_uac.vbs" ascii wide
+        $f3 = "SystemService_README.txt" ascii wide
+        $f4 = "WinSysSvc" ascii wide
+    condition:
+        filesize < 60MB and ($sig or $aut) and 2 of ($f*)
+}
+
+rule Malavax_Veille_QtrStealer
+{
+    meta:
+        author = "Malavax"
+        description = "Voleur QtrStealer (faux cheats de jeux) : mutex, journal et préfixe de mineur propres à la campagne"
+        date = "2026-12-31"
+        reference = "https://malware.news/t/qtrstealer-a-live-qatar-stealer-panel-fed-by-fake-game-cheats/128773"
+        score = 75
+    strings:
+        $m1 = "cnh-6f2c1a9d" ascii wide
+        $m2 = "NullRoute-Run" ascii wide
+        $l1 = "stealer_guard.log" ascii wide
+        $q1 = "qtr-QTR_" ascii wide
+        $q2 = "QATAR_PANEL" ascii wide
+    condition:
+        uint16(0) == 0x5A4D and filesize < 40MB and 2 of them
+}
+
+rule Malavax_Veille_KelolaKorban_Stealer
+{
+    meta:
+        author = "Malavax"
+        description = "Voleur « Kelola korban » (faux générateur de Robux) : fichiers temporaires et archive de vol propres au malware"
+        date = "2026-12-31"
+        reference = "https://malware.news/t/kelola-korban-stealer-a-c2-panel-behind-a-fake-robux-generator/128825"
+        score = 75
+    strings:
+        $a1 = "Login Data.steal_tmp" ascii wide
+        $a2 = "Web Data.steal_tmp" ascii wide
+        $b1 = "stealer_result.zip" ascii wide
+        $c1 = "email_cookies.txt" ascii wide
+        $c2 = "login_guide.txt" ascii wide
+    condition:
+        uint16(0) == 0x5A4D and filesize < 60MB and
+        1 of ($a*) and $b1 and 1 of ($c*)
+}
