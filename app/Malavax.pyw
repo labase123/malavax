@@ -1842,6 +1842,93 @@ def removable_drives():
     return out
 
 
+# ---------------------------------------------------------------- désinstallation
+def _safe_to_delete_app_dir(d):
+    """Vrai seulement pour un vrai dossier Malavax (jamais le Bureau, Téléchargements, un disque…)."""
+    try:
+        d = d.resolve()
+        h = Path.home().resolve()
+        if not ((d / "Malavax.pyw").is_file() or (d / "Malavax.exe").is_file()) or not (d / "regles").is_dir():
+            return False
+        if d == Path(d.anchor) or d == h or d in [(h / x).resolve() for x in
+                ("Desktop", "Bureau", "Downloads", "Téléchargements", "Documents", "OneDrive")]:
+            return False
+        if any((x / ".git").exists() for x in [d, *d.parents]):
+            return False        # copie de développement (dépôt git) : on n'efface rien
+        n = 0
+        for _root, _dirs, files in os.walk(d):
+            n += len(files)
+            if n > 3000:
+                return False
+        return True
+    except OSError:
+        return False
+
+
+def uninstall_malavax(remove_data):
+    """Annule ce que Malavax a ajouté à Windows. Renvoie (fait, dossier_app_supprimable).
+    Les réglages de sécurité corrigés (SMBv1, Bureau à distance…) et l'accès contrôlé
+    aux dossiers de Defender sont volontairement conservés : ils protègent le PC."""
+    done = []
+    for d in canary_dirs():
+        for name in (CANARY_NAME, *OLD_CANARY_NAMES):
+            try:
+                (d / name).unlink()
+                done.append(f"Fichier piège supprimé : {d / name}")
+            except OSError:
+                pass
+    if IS_WIN:
+        for label, fn in (("Lancement au démarrage retiré", lambda: set_autostart(False)),
+                          ("« Analyser avec Malavax » retiré du clic droit", lambda: set_context_menu(False))):
+            try:
+                fn()
+                done.append(label)
+            except OSError:
+                pass
+        for kind, lab in (("webcam", "Webcam"), ("microphone", "Micro")):
+            try:
+                if device_blocked(kind):
+                    set_device_blocked(kind, False)
+                    done.append(f"{lab} de nouveau autorisé(e)")
+            except OSError:
+                pass
+        cmds = []
+        if hosts_block_count():
+            tmp = BASE_DIR / "hosts.nouveau"
+            try:
+                tmp.write_text(_strip_block(_hosts_text()).rstrip("\n") + "\n", encoding="utf-8")
+                cmds += [f"Copy-Item -LiteralPath '{ps_quote(tmp)}' -Destination '{ps_quote(HOSTS)}' -Force",
+                         "ipconfig /flushdns | Out-Null"]
+                done.append("Blocage des sites malveillants retiré du fichier hosts")
+            except OSError:
+                pass
+        if (ps("(Get-NetFirewallRule -DisplayName 'Malavax - blocage*' -ErrorAction SilentlyContinue).Count")
+                or "0").strip() not in ("", "0"):
+            cmds.append("Get-NetFirewallRule -DisplayName 'Malavax - blocage*' | Remove-NetFirewallRule")
+            done.append("Programmes bloqués par Malavax de nouveau autorisés sur Internet")
+        if cmds and not run_elevated(cmds):
+            done.append("Attention : la partie administrateur (fichier hosts, pare-feu) n'a pas pu être faite")
+    return done, _safe_to_delete_app_dir(APP_DIR)
+
+
+def schedule_self_delete(app_dir, data_dir):
+    """Efface le dossier de Malavax (et ses données) quelques secondes après sa fermeture."""
+    targets = []
+    if app_dir:
+        targets.append(app_dir)
+    if data_dir and data_dir.name.lower() in (".malavax", ".miniav"):
+        targets.append(data_dir)
+    if not targets or not IS_WIN:
+        return False
+    cmd = "ping -n 5 127.0.0.1 >nul" + "".join(f' & rmdir /s /q "{t}"' for t in targets)
+    try:
+        subprocess.Popen(["cmd", "/c", cmd], cwd=str(Path(targets[0]).parent),
+                         creationflags=0x00000008 | 0x00000200)  # DETACHED_PROCESS, nouveau groupe
+        return True
+    except OSError:
+        return False
+
+
 # ---------------------------------------------------------------- menu clic droit
 def set_context_menu(on):
     import winreg
@@ -2463,6 +2550,8 @@ class MalavaxApp(tk.Tk):
                        font=(FONT, 10), highlightthickness=0, bd=0).pack(side="left")
         FlatButton(opt, "Quitter Malavax", self.quit_app, bg=CARD, hover="#2a3552", fg=TEXT,
                    width=150, height=34, font_size=9).pack(side="right")
+        FlatButton(opt, "Désinstaller", self.uninstall_app, bg=CARD, hover="#2a3552", fg=MUTED,
+                   width=120, height=34, font_size=9).pack(side="right", padx=(0, 8))
 
         tk.Label(p, text="Journal", bg=BG, fg=MUTED, font=(FONT, 10, "bold")).pack(anchor="w",
                                                                                 pady=(6, 4))
@@ -2592,6 +2681,51 @@ class MalavaxApp(tk.Tk):
     def quit_app(self):
         if messagebox.askyesno("Malavax", "Quitter Malavax ? La protection en temps réel s'arrêtera."):
             self.destroy()
+
+    def uninstall_app(self):
+        if not messagebox.askyesno(
+                "Désinstaller Malavax",
+                "Désinstaller Malavax de ce PC ?\n\n"
+                "Malavax va retirer ses fichiers pièges, son lancement au démarrage, son menu clic droit, "
+                "le blocage des sites dans le fichier hosts et ses blocages dans le pare-feu, "
+                "puis supprimer son dossier.\n\n"
+                "Les réglages de sécurité de Windows que vous avez corrigés restent en place : "
+                "ils protègent votre PC.\n\nWindows peut demander une autorisation administrateur.",
+                icon="warning"):
+            return
+        remove_data = messagebox.askyesno(
+            "Désinstaller Malavax",
+            "Supprimer aussi vos réglages, le journal et la quarantaine ?\n\n"
+            "Oui : tout est effacé (les fichiers en quarantaine sont des menaces, ils seront supprimés).\n"
+            "Non : ils sont gardés pour une prochaine installation.")
+        self.guardian.running.clear()
+        self.guardian.canaries = {}          # sinon la suppression des pièges déclencherait l'alerte
+        try:
+            done, can_delete = uninstall_malavax(remove_data)
+        except Exception as e:
+            messagebox.showerror("Malavax", f"La désinstallation n'a pas pu se terminer : {e}")
+            return
+        if not remove_data:
+            self.settings.update(autostart=False, context_menu=False)
+            try:
+                save_settings(self.settings)
+            except OSError:
+                pass
+        deleted = schedule_self_delete(APP_DIR if can_delete else None, BASE_DIR if remove_data else None)
+        msg = "Malavax est désinstallé.\n\n" + "\n".join("• " + d for d in done)
+        if can_delete and deleted:
+            msg += "\n\nSon dossier sera supprimé dans quelques secondes, après la fermeture."
+        else:
+            msg += (f"\n\nSupprimez vous-même le dossier de Malavax :\n{APP_DIR}")
+            if IS_WIN:
+                try:
+                    subprocess.Popen(["explorer", "/select,", str(APP_DIR)])
+                except OSError:
+                    pass
+        if not remove_data:
+            msg += f"\n\nVos réglages et la quarantaine sont gardés dans :\n{BASE_DIR}"
+        messagebox.showinfo("Malavax", msg)
+        self.destroy()
 
 
     # ================================================================ OUTILS (interface)

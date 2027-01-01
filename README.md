@@ -38,6 +38,8 @@ Malavax est un outil de sécurité gratuit pour Windows, qui détecte les malwar
 
 Windows peut afficher « Éditeur inconnu » : l'application n'est pas encore signée numériquement.
 
+**Désinstaller** (à partir de la version 2.3) : dans Malavax, onglet **Temps réel**, bouton **Désinstaller**. Malavax retire tout ce qu'il a ajouté (fichiers pièges, démarrage, clic droit, blocages) puis supprime son dossier.
+
 ### Depuis les sources
 
 ```bat
