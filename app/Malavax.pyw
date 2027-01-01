@@ -1134,7 +1134,25 @@ def is_own_file(path):
         rp = p.resolve()
     except OSError:
         return False
-    return any(rp == r or r in rp.parents for r in _own_roots())
+    if any(rp == r or r in rp.parents for r in _own_roots()):
+        return True
+    return _is_other_copy_list(rp)
+
+
+def _is_other_copy_list(rp):
+    """Listes d'indicateurs (texte) d'une AUTRE copie de Malavax (ancien dossier, « Malavax 2 »…) :
+    Malavax\\regles\\iocs\\*.txt à côté de Malavax.pyw ou Malavax.exe. Sans cela, ces listes
+    déclenchaient une fausse alerte et l'utilisateur risquait de les supprimer."""
+    try:
+        if rp.suffix.lower() != ".txt" or rp.parent.name.lower() != "iocs":
+            return False
+        regles = rp.parent.parent
+        if regles.name.lower() != "regles":
+            return False
+        app = regles.parent
+        return (app / "Malavax.pyw").is_file() or (app / "Malavax.exe").is_file()
+    except OSError:
+        return False
 
 
 def iter_files(target: Path):

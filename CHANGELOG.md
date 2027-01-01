@@ -1,5 +1,9 @@
 # Historique des versions
 
+## Prochaine version (non publiée)
+
+- Correctif : quand il y a deux dossiers Malavax sur le PC (ancien dossier, « Malavax 2 »…), Malavax ne signale plus la liste d'indicateurs de l'autre dossier (`regles\iocs\hash-iocs.txt`) comme suspecte. C'était une fausse alerte.
+
 ## 2.2 — veille Malavax
 
 - Malavax télécharge chaque jour les règles de « veille Malavax » (dossier `veille/` du dépôt) en plus des règles signature-base et de MalwareBazaar.
