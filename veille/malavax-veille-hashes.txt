@@ -49,3 +49,49 @@ d23897cf40167c05f713689b408d0235e0623887a722aaed54cb66a8d85049c5;Ransom.Sorry (t
 f6c6e0973ac0fa1ba93c7976b85ef52a8a4bfbf11d17954b34bf5dc73cd0be46;Ransom.Sorry (task.xml)
 5e208e10ca595eae76df08d45304846d6c50342dd8ef435bde034028cb3b9a34;Ransom.Sorry (project.xml MSBuild)
 feda5a2697206747694c47dfafc47187460d53122b6918e4d047670a6e6fc185;Ransom.Sorry (task.xml)
+
+# 2026-12-26 Threatmon (AmcaStealer : voleur de mots de passe qui contourne le chiffrement de Chrome, déguisé en « WindowsSystemService ») https://threatmon.io/amcastealer-chrome-app-bound-encryption-bypass/
+6474498073d57dca2fb1c43aa11a30b9299ab0b6197087ec820b7743efa35fd8;Stealer.AmcaStealer (installateur build 4)
+43d211c6e217ae423e6084b2d7ad814717126058a21695bfd80ef55ccbfdec7d;Stealer.AmcaStealer (installateur build 3)
+d1f9544e9b74152083f260e0a1572d9be94c7f92f5e52ae68c373d0307dfa3ec;Stealer.AmcaStealer (unoplay.exe build 2)
+dbe61f46bef0a4c5db5276f5822fa68e235e37bb6ed2ccc530eb0c4e9705c153;Stealer.AmcaStealer (installateur build 1)
+df0f611867b3f673c80e673ce22f7512867b59ce5e7ca1807d8a5c6943984f18;Stealer.AmcaStealer (WindowsSystemService.exe)
+e4befd3eed0ce1d7f6f3614bfd8a9bce060413287727f37b0d5ddcf76c6815ad;Stealer.AmcaStealer (app.asar)
+4fa4829577e4bb23e5d36d6c0a558abb03fc7dcf402333bcf592afa447c15fd7;Stealer.AmcaStealer (loader.obfuscated.js)
+e87c93b927b639e3df361ea6e01edf1d999f2d2ce46bb2526f4ffe5a1d666ca6;Stealer.AmcaStealer (extractor.enc)
+d1b4f4317e9919eca4239d0956af969b8ef10c6ee785e2fa1ba20fa1145772bc;Stealer.AmcaStealer (extractor.jsc)
+25da78b2397a2fb8c5e0a9cfea8b02ed5000679bedd018a40252b8c4ef3a82f6;Stealer.AmcaStealer (runtime.dat)
+66ef0bdf9093456d761ea9eaa91471b6e4d91e1b78b6107fe6033526ebc0dcb1;Stealer.AmcaStealer (voleur Python)
+fa41e9479a82742cbcb8a43c94f86384c74eec54edaf417ee5e1eaf629b4f506;Stealer.AmcaStealer (abe_hook.dll)
+5a3ac8f041b5e5b1a920db18235aff42d4551ec7edf98cb2ca55a054017fbefb;Stealer.AmcaStealer (inject.js Discord)
+06f45446cb592c2632bdaef5af16022627a07be42622a795ca9423c4ffccfae2;Stealer.AmcaStealer (inject.js Discord)
+472f0bf859eb05f1bf9507b98b74e52304e32dccfb6dee8beb26bb77c5f48e2c;Stealer.AmcaStealer (elevate.exe)
+
+# 2026-12-30 Fortinet FortiGuard Labs (fausses mises à jour Microsoft en portugais qui installent une extension de navigateur voleuse de données bancaires), relayé par Cyber Security News https://cybersecuritynews.com/fake-microsoft-updates/
+00b0be8deed075f09f85b8e332a87f6a0198bef22f1befea8a2ed97330fe0481;Banker.FakeMSUpdate.Extension
+8579c60643bcd73be3eaab3ae8413f013b234cdd5b641f7a03a0b406d78e8e96;Banker.FakeMSUpdate.Extension
+74116835c2b69ba598f6008c968724950a5bb79e83293432ddc9176b2269f120;Banker.FakeMSUpdate.Extension
+4715fa7403f4a51241e13b356ee014b22621bf734aed98a6d0412f664095ed9f;Banker.FakeMSUpdate.Extension
+5ae40ee70bee501a46bcf0f5ed89f483e86caa9fe501182290360f44b0a0d2e1;Banker.FakeMSUpdate.Extension
+151f1dc713682fe3c3f6afdee1b53443d3f09e47181a01be972a940e79369186;Banker.FakeMSUpdate.Extension
+
+# 2026-12-28 ViriBack (QtrStealer : voleur diffusé par de faux cheats de jeux — Xeno/Roblox, CS2, Valorant), relayé par malware.news https://malware.news/t/qtrstealer-a-live-qatar-stealer-panel-fed-by-fake-game-cheats/128773
+aa607a4726670c52c6d4ab720fd183faf84c5f6ed49392c80b964a9cf0327d99;Stealer.QtrStealer (14dkvz5o.exe)
+3df478eb1e798d4ebe9a853af402349d6d0d187b5e58224fcf5a71fe08778d6f;Stealer.QtrStealer
+03a8e04a4ae8c8e2afd5ac7e13b477a3d1a8d3a7f1ac44cdbd4dbee440091ed8;Stealer.QtrStealer (faux Xeno-v1.3.65.exe)
+8600edae7ca97b8aac0a96ef027cca815f55d4d319a5cf6cb92b3371e9c81b19;Stealer.QtrStealer (hmc-boot.exe)
+2636ec849169b854527193d08c39fcf64403e490960898b77d7569ee0f9553cd;Stealer.QtrStealer (Build.exe)
+3170ab2352537da7bf1603b9582c3b7996c30eb28ea5c16b30d6822773f16836;Stealer.QtrStealer (CheaterHubLoader.exe)
+2abbcea09109f1c27db4547cb0da484eb809e72d919b60dee575569c9dc51870;Stealer.QtrStealer (CheaterHubLoader.zip)
+733817612075ec35e79a5ccd9c8135f6b006370fe3cc5344a9e37b835d71f196;Stealer.QtrStealer (faux cs2_fps.exe)
+227c27b5a7c6abfea9d55bda84712b2ba88403926a817278e2efbd9f897f164f;Stealer.QtrStealer (pomme-boot.exe)
+387cd5caef2bed09c2e7fa9013d3235cc885ad60f0b3184c8786478b4426c904;Stealer.QtrStealer (universal.exe)
+035041769f7cb393df0920a48ef9195a00dad3e3bb3e9bbd99670d4b7f57cd46;Stealer.QtrStealer (Dranterax_Portable_Windows_x64.exe)
+40af421f9153fcfa6e1655d5b25d9001e88d3fc4452652ce4f7a75a7dedcccc4;Stealer.QtrStealer (Setup.exe)
+51b828242c97e3a1f1194ab1955c40afe33946b1871942f4bf4166cc1007cdb3;Miner.QtrStealer (mineur de cryptomonnaie)
+a00b6bd0c2b9b23364e6b4c9a2bf81ee8b50e65a14d00399c8b4b149bf7a5112;Miner.QtrStealer (mineur de cryptomonnaie)
+
+# 2026-12-30 ViriBack (voleur « Kelola korban » caché dans un faux générateur de Robux), relayé par malware.news https://malware.news/t/kelola-korban-stealer-a-c2-panel-behind-a-fake-robux-generator/128825
+eec8c109c197c7ca3c92a917bd545d896f6c4977e9315905d2ff06a6116392cc;Stealer.KelolaKorban (faux Robux_Generator.exe)
+b686a1e02d88780ee3ac09a8601d6ec44f26d526133320e868b64a600e03edba;Stealer.KelolaKorban (setup.exe)
+bede41b2eebd77fdca16f357ba86cfa318cfce51acee74c72d07778616b5adf3;Stealer.KelolaKorban (svc.exe)
