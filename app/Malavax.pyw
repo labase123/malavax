@@ -1,5 +1,5 @@
 # -*- coding: utf-8 -*-
-"""Malavax 2.2 - antivirus, blindage réseau et outils de sécurité pour Windows.
+"""Malavax 2.3 - antivirus, blindage réseau et outils de sécurité pour Windows.
 
 Copyright (C) 2026 Les contributeurs de Malavax
 
@@ -1328,7 +1328,7 @@ VEILLE_URL = "https://raw.githubusercontent.com/labase123/malavax/main/veille/"
 
 
 def http_get(url, timeout=60, headers=None):
-    req = urllib.request.Request(url, headers={"User-Agent": "Malavax/2.2", **(headers or {})})
+    req = urllib.request.Request(url, headers={"User-Agent": "Malavax/2.3", **(headers or {})})
     with urllib.request.urlopen(req, timeout=timeout) as r:
         return r.read()
 
