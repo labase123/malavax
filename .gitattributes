@@ -3,3 +3,7 @@
 *.txt text eol=crlf
 *.png binary
 *.ico binary
+
+# Affichage du langage sur GitHub : les règles signature-base (projet extérieur)
+# ne comptent pas, pour que GitHub affiche Python. Sans effet sur l'application.
+app/regles/** linguist-vendored
