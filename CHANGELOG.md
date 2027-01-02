@@ -1,5 +1,10 @@
 # Historique des versions
 
+## 2.3 — correctif de fausse alerte et bouton Désinstaller
+
+- Correctif : quand il y a deux dossiers Malavax sur le PC (ancien dossier, « Malavax 2 »…), Malavax ne signale plus la liste d'indicateurs de l'autre dossier (`regles\iocs\hash-iocs.txt`) comme suspecte. C'était une fausse alerte.
+- Nouveau bouton **Désinstaller** (onglet Temps réel) : retire les fichiers pièges, le lancement au démarrage, le menu clic droit, le blocage des sites (fichier hosts), les blocages du pare-feu et de la webcam/du micro, puis supprime le dossier de Malavax (et, si vous le voulez, vos réglages et la quarantaine). Les réglages de sécurité de Windows corrigés par Malavax restent en place.
+
 ## 2.2 — veille Malavax
 
 - Malavax télécharge chaque jour les règles de « veille Malavax » (dossier `veille/` du dépôt) en plus des règles signature-base et de MalwareBazaar.

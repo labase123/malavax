@@ -1,9 +1,13 @@
-Malavax 2.2 - antivirus, blindage reseau et outils de securite pour Windows
+Malavax 2.3 - antivirus, blindage reseau et outils de securite pour Windows
 ==========================================================================
 
 LANCER : double-cliquez sur "Lancer Malavax.bat".
 (Python et le moteur YARA s'installent automatiquement la premiere fois.)
 Ne lancez jamais Malavax depuis l'interieur du fichier zip : extrayez-le d'abord.
+
+DESINSTALLER : dans Malavax, onglet "Temps reel", bouton "Desinstaller".
+Il retire tout ce que Malavax a ajoute (fichiers pieges, demarrage, clic droit,
+blocages) puis supprime son dossier.
 
 Les dossiers "regles" et "assets" doivent rester a cote de Malavax.pyw (ou de Malavax.exe).
 
